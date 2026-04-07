@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OutreachOS — Personal Dashboard</title>
+  <meta name="description" content="My personal LinkedIn outreach automation dashboard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CURSOR GLOW -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="url(#lg)" stroke="none"/><defs><linearGradient id="lg" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs></svg>
+        </span>
+        OutreachOS
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pipeline">How It Works</a></li>
+      </ul>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pipeline">How It Works</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="grid-overlay"></div>
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <!-- Floating particles -->
+      <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-badge reveal-up">
+        <span class="badge-dot"></span>
+        <span>AI-Powered LinkedIn Automation</span>
+      </div>
+
+      <h1 class="hero-headline reveal-up" style="--delay:0.1s">
+        Your personal
+        <span class="gradient-text typewriter" id="typewriter">LinkedIn Outreach OS</span>
+      </h1>
+
+      <p class="hero-sub reveal-up" style="--delay:0.2s">
+        OutreachOS automates your LinkedIn outreach with AI-personalized messages, smart follow-ups, and real-time analytics — all on autopilot.
+      </p>
+
+      <div class="hero-actions reveal-up" style="--delay:0.3s">
+        <a href="#pipeline" class="btn-hero-ghost">
+          <span class="play-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          </span>
+          See how it works
+        </a>
+      </div>
+
+      <!-- DASHBOARD PREVIEW -->
+      <div class="hero-dashboard reveal-up" style="--delay:0.5s" id="dashPreview">
+        <div class="dashboard-mock">
+          <div class="mock-bar">
+            <span class="mock-dot red"></span>
+            <span class="mock-dot yellow"></span>
+            <span class="mock-dot green"></span>
+            <span class="mock-url">outreachos.app/dashboard</span>
+          </div>
+          <div class="mock-body">
+            <!-- Sidebar -->
+            <div class="mock-sidebar">
+              <div class="mock-logo-mini"></div>
+              <div class="mock-nav-items">
+                <div class="mock-nav-item active"></div>
+                <div class="mock-nav-item"></div>
+                <div class="mock-nav-item"></div>
+                <div class="mock-nav-item"></div>
+                <div class="mock-nav-item"></div>
+              </div>
+              <div class="mock-status-dot"></div>
+            </div>
+            <!-- Content -->
+            <div class="mock-content">
+              <div class="mock-stats-row">
+                <div class="mock-stat" style="--acent:#6366f1">
+                  <div class="mock-stat-label"></div>
+                  <div class="mock-stat-val" data-count="847">0</div>
+                  <div class="mock-stat-change positive">+12%</div>
+                </div>
+                <div class="mock-stat" style="--acent:#a855f7">
+                  <div class="mock-stat-label"></div>
+                  <div class="mock-stat-val" data-count="312">0</div>
+                  <div class="mock-stat-change positive">+8%</div>
+                </div>
+                <div class="mock-stat" style="--acent:#22d3ee">
+                  <div class="mock-stat-label"></div>
+                  <div class="mock-stat-val" data-count="94">0</div>
+                  <div class="mock-stat-change positive">+23%</div>
+                </div>
+                <div class="mock-stat" style="--acent:#10b981">
+                  <div class="mock-stat-label"></div>
+                  <div class="mock-stat-val" data-count="41">0</div>
+                  <div class="mock-stat-change positive">+5%</div>
+                </div>
+              </div>
+
+              <div class="mock-chart-row">
+                <div class="mock-chart">
+                  <div class="mock-chart-title"></div>
+                  <div class="mock-bars">
+                    <div class="mock-bar-item" style="--h:40%;--c:#6366f1"></div>
+                    <div class="mock-bar-item" style="--h:65%;--c:#6366f1"></div>
+                    <div class="mock-bar-item" style="--h:45%;--c:#6366f1"></div>
+                    <div class="mock-bar-item" style="--h:80%;--c:#a855f7"></div>
+                    <div class="mock-bar-item" style="--h:60%;--c:#6366f1"></div>
+                    <div class="mock-bar-item" style="--h:90%;--c:#a855f7"></div>
+                    <div class="mock-bar-item" style="--h:75%;--c:#6366f1"></div>
+                  </div>
+                </div>
+                <div class="mock-feed">
+                  <div class="mock-feed-title"></div>
+                  <div class="mock-feed-item">
+                    <div class="mock-avatar" style="background:#6366f1"></div>
+                    <div class="mock-feed-text">
+                      <div class="mock-line long"></div>
+                      <div class="mock-line short"></div>
+                    </div>
+                    <div class="mock-badge green-badge"></div>
+                  </div>
+                  <div class="mock-feed-item">
+                    <div class="mock-avatar" style="background:#a855f7"></div>
+                    <div class="mock-feed-text">
+                      <div class="mock-line med"></div>
+                      <div class="mock-line short"></div>
+                    </div>
+                    <div class="mock-badge blue-badge"></div>
+                  </div>
+                  <div class="mock-feed-item">
+                    <div class="mock-avatar" style="background:#22d3ee"></div>
+                    <div class="mock-feed-text">
+                      <div class="mock-line long"></div>
+                      <div class="mock-line short"></div>
+                    </div>
+                    <div class="mock-badge purple-badge"></div>
+                  </div>
+                  <div class="mock-feed-item">
+                    <div class="mock-avatar" style="background:#10b981"></div>
+                    <div class="mock-feed-text">
+                      <div class="mock-line med"></div>
+                      <div class="mock-line short"></div>
+                    </div>
+                    <div class="mock-badge green-badge"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pipeline funnel mini -->
+              <div class="mock-funnel">
+                <div class="mock-funnel-step" style="--w:100%;--c:#6366f1"><span>Leads Scraped</span><strong>847</strong></div>
+                <div class="mock-funnel-step" style="--w:78%;--c:#7c3aed"><span>Connected</span><strong>660</strong></div>
+                <div class="mock-funnel-step" style="--w:55%;--c:#a855f7"><span>DM Sent</span><strong>466</strong></div>
+                <div class="mock-funnel-step" style="--w:32%;--c:#c084fc"><span>Replied</span><strong>271</strong></div>
+                <div class="mock-funnel-step" style="--w:15%;--c:#e879f9"><span>Converted</span><strong>41</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-glow"></div>
+        <!-- Floating notification cards -->
+        <div class="floating-card card-1">
+          <div class="fc-icon">🎉</div>
+          <div class="fc-text">
+            <strong>New Reply!</strong>
+            <span>Sarah from Stripe replied</span>
+          </div>
+        </div>
+        <div class="floating-card card-2">
+          <div class="fc-icon">⚡</div>
+          <div class="fc-text">
+            <strong>Campaign Active</strong>
+            <span>12 DMs sent today</span>
+          </div>
+        </div>
+        <div class="floating-card card-3">
+          <div class="fc-icon">🤖</div>
+          <div class="fc-text">
+            <strong>AI Personalized</strong>
+            <span>Message generated</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag reveal-up">Features</div>
+        <h2 class="section-title reveal-up" style="--delay:0.05s">Everything you need to<br/><span class="gradient-text">dominate LinkedIn outreach</span></h2>
+        <p class="section-sub reveal-up" style="--delay:0.1s">From lead scraping to AI-personalized DMs to conversion tracking — all in one powerful workspace.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal-up large-card" style="--delay:0.0s" id="fc1">
+          <div class="feature-card-bg"></div>
+          <div class="feature-icon">🤖</div>
+          <h3>AI-Personalized Messages</h3>
+          <p>Every DM is crafted by AI using the lead's actual profile data — their recent posts, job title, company, and shared connections.</p>
+          <div class="feature-demo">
+            <div class="demo-message-card">
+              <div class="demo-msg-header">
+                <div class="demo-avatar">SJ</div>
+                <span>Outreach to Sarah Johnson</span>
+                <span class="ai-badge">AI</span>
+              </div>
+              <div class="demo-msg-body typing-effect" id="typingDemo">
+                Hey Sarah! I noticed your recent post about scaling B2B sales — loved your take on cold outreach...
+              </div>
+              <div class="demo-msg-tags">
+                <span class="var-chip">{{first_name}}</span>
+                <span class="var-chip">{{recent_post}}</span>
+                <span class="var-chip">{{company}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card reveal-up" style="--delay:0.05s">
+          <div class="feature-card-bg"></div>
+          <div class="feature-icon">📊</div>
+          <h3>Campaign Analytics</h3>
+          <p>Real-time dashboards showing acceptance rate, reply rate, conversion rate and ROI per campaign.</p>
+          <div class="mini-chart">
+            <div class="mini-bar" style="--h:55%;--c:#6366f1" data-label="Mon"></div>
+            <div class="mini-bar" style="--h:70%;--c:#7c3aed" data-label="Tue"></div>
+            <div class="mini-bar" style="--h:45%;--c:#6366f1" data-label="Wed"></div>
+            <div class="mini-bar" style="--h:85%;--c:#a855f7" data-label="Thu"></div>
+            <div class="mini-bar" style="--h:60%;--c:#6366f1" data-label="Fri"></div>
+            <div class="mini-bar" style="--h:92%;--c:#a855f7" data-label="Sat"></div>
+            <div class="mini-bar" style="--h:78%;--c:#6366f1" data-label="Sun"></div>
+          </div>
+        </div>
+
+        <div class="feature-card reveal-up" style="--delay:0.1s">
+          <div class="feature-card-bg"></div>
+          <div class="feature-icon">🛡️</div>
+          <h3>Safety First</h3>
+          <p>Built-in rate limiting, human-like delays, and LinkedIn-safe sending patterns keep your account protected.</p>
+          <div class="safety-meter">
+            <div class="safety-row">
+              <span>Daily Limit</span>
+              <div class="safety-bar"><div class="safety-fill" style="--pct:60%;--c:#10b981"></div></div>
+              <span class="safety-val">12/20</span>
+            </div>
+            <div class="safety-row">
+              <span>Risk Level</span>
+              <div class="safety-bar"><div class="safety-fill" style="--pct:15%;--c:#10b981"></div></div>
+              <span class="safety-val safe-label">Safe</span>
+            </div>
+            <div class="safety-row">
+              <span>Account Health</span>
+              <div class="safety-bar"><div class="safety-fill" style="--pct:95%;--c:#22d3ee"></div></div>
+              <span class="safety-val">95%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card reveal-up" style="--delay:0.15s">
+          <div class="feature-card-bg"></div>
+          <div class="feature-icon">🎯</div>
+          <h3>Smart Lead Targeting</h3>
+          <p>Filter leads by industry, title, company size, location, and engagement signals. Import from LinkedIn Search or CSV.</p>
+          <div class="tag-cloud">
+            <span class="persona-tag blue">Web3 Founders</span>
+            <span class="persona-tag purple">SaaS CTOs</span>
+            <span class="persona-tag cyan">Growth PMs</span>
+            <span class="persona-tag green">Sales Leaders</span>
+            <span class="persona-tag pink">VC Associates</span>
+            <span class="persona-tag orange">Agency Owners</span>
+          </div>
+        </div>
+
+        <div class="feature-card reveal-up" style="--delay:0.2s">
+          <div class="feature-card-bg"></div>
+          <div class="feature-icon">🔄</div>
+          <h3>Auto Follow-Ups</h3>
+          <p>Set up multi-step sequences: connect → DM → follow-up 1 → follow-up 2, all on autopilot with custom delays.</p>
+          <div class="sequence-flow">
+            <div class="seq-step active">Connect</div>
+            <div class="seq-arrow">→</div>
+            <div class="seq-step">DM 1</div>
+            <div class="seq-arrow">→</div>
+            <div class="seq-step">+3d</div>
+            <div class="seq-arrow">→</div>
+            <div class="seq-step">DM 2</div>
+          </div>
+        </div>
+
+        <div class="feature-card reveal-up" style="--delay:0.25s">
+          <div class="feature-card-bg"></div>
+          <div class="feature-icon">⚡</div>
+          <h3>Instant Notifications</h3>
+          <p>Get alerted the moment someone replies. Never let a hot lead go cold with real-time Slack and email alerts.</p>
+          <div class="notif-list">
+            <div class="notif-item">
+              <span class="notif-dot green"></span>
+              <span>Alex replied to your DM</span>
+              <span class="notif-time">now</span>
+            </div>
+            <div class="notif-item">
+              <span class="notif-dot blue"></span>
+              <span>Campaign "Web3" hit 50 sends</span>
+              <span class="notif-time">2m</span>
+            </div>
+            <div class="notif-item">
+              <span class="notif-dot purple"></span>
+              <span>New lead converted!</span>
+              <span class="notif-time">5m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE HOW IT WORKS -->
+  <section class="pipeline" id="pipeline">
+    <div class="pipeline-bg">
+      <div class="blob blob-4"></div>
+      <div class="blob blob-5"></div>
+    </div>
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag reveal-up">How It Works</div>
+        <h2 class="section-title reveal-up" style="--delay:0.05s">From cold lead to booked meeting<br/><span class="gradient-text">in 4 simple steps</span></h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card reveal-up" style="--delay:0s">
+          <div class="step-num">01</div>
+          <div class="step-icon">🔍</div>
+          <h3>Import Leads</h3>
+          <p>Paste a LinkedIn search URL or upload a CSV. OutreachOS scrapes profiles, validates them, and enriches with public data.</p>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-card reveal-up" style="--delay:0.1s">
+          <div class="step-num">02</div>
+          <div class="step-icon">🧠</div>
+          <h3>AI Crafts Messages</h3>
+          <p>Our AI reads each profile and writes a hyper-personalized message referencing their actual work, posts, and background.</p>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-card reveal-up" style="--delay:0.2s">
+          <div class="step-num">03</div>
+          <div class="step-icon">📤</div>
+          <h3>Sends on Autopilot</h3>
+          <p>OutreachOS sends connection requests and DMs with human-like timing to keep your account safe and deliverability high.</p>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-card reveal-up" style="--delay:0.3s">
+          <div class="step-num">04</div>
+          <div class="step-icon">💰</div>
+          <h3>Track & Convert</h3>
+          <p>Monitor every reply in real-time. Use our pipeline view to move leads from "Replied" to "Booked" to "Closed".</p>
+        </div>
+      </div>
+
+      <!-- Visual funnel -->
+      <div class="funnel-visual reveal-up" style="--delay:0.2s">
+        <h3 class="funnel-title">Average campaign performance</h3>
+        <div class="funnel-container">
+          <div class="funnel-bar" data-width="100" style="--fc:#6366f1">
+            <div class="funnel-bar-inner">
+              <span class="funnel-label">Leads Imported</span>
+              <span class="funnel-num" data-count="1000">0</span>
+            </div>
+          </div>
+          <div class="funnel-bar" data-width="78" style="--fc:#7c3aed">
+            <div class="funnel-bar-inner">
+              <span class="funnel-label">Connection Accepted</span>
+              <span class="funnel-num" data-count="780">0</span>
+            </div>
+          </div>
+          <div class="funnel-bar" data-width="55" style="--fc:#a855f7">
+            <div class="funnel-bar-inner">
+              <span class="funnel-label">DM Delivered</span>
+              <span class="funnel-num" data-count="550">0</span>
+            </div>
+          </div>
+          <div class="funnel-bar" data-width="32" style="--fc:#c084fc">
+            <div class="funnel-bar-inner">
+              <span class="funnel-label">Replied</span>
+              <span class="funnel-num" data-count="320">0</span>
+            </div>
+          </div>
+          <div class="funnel-bar" data-width="12" style="--fc:#e879f9">
+            <div class="funnel-bar-inner">
+              <span class="funnel-label">Meeting Booked 🎯</span>
+              <span class="funnel-num" data-count="120">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      <span>OutreachOS — Personal Workspace</span>
+      <span class="footer-badge">Built for myself ⚡</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
